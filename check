@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Offline check for auth-tuple-check: unit tests, then the CLI on the committed sample files.
+set -u
+cd "$(dirname "$0")" || exit 1
+export PYTHONDONTWRITEBYTECODE=1
+fail=0
+python3 -B -m unittest discover -s tests -t . || fail=1
+run() { python3 -B -m auth_tuple_check "$@" >/dev/null 2>&1; }
+run samples/base.json || { echo "expected exit 0 for samples/base.json"; fail=1; }
+run samples/universal.json; [ $? -eq 1 ] || { echo "expected exit 1 for samples/universal.json"; fail=1; }
+run --allow-universal samples/universal.json
+run samples/malformed.json; [ $? -eq 2 ] || { echo "expected exit 2 for samples/malformed.json"; fail=1; }
+if [ $fail -eq 0 ]; then echo "check: ok"; else echo "check: FAILED"; fail=1; fi
+exit $fail
