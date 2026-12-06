@@ -1,0 +1,8 @@
+{
+  "chain_id": 1,
+  "tx": {
+    "sender": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "nonce": 0
+  },
+  "authorization_list": []
+}

@@ -1,0 +1,18 @@
+{
+  "chain_id": 1,
+  "tx": {
+    "sender": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "nonce": 0
+  },
+  "authorization_list": [
+    {
+      "chain_id": 1,
+      "address": "0x1111111111111111111111111111111111111111",
+      "nonce": 0,
+      "y_parity": 0,
+      "r": "0x1111111111111111111111111111111111111111111111111111111111111111",
+      "s": "0xf6849484abdab32077d4ea7cbf59af47bcb9ae32c96a8dec8bb6aa2eed7bfd23",
+      "authority": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf"
+    }
+  ]
+}
